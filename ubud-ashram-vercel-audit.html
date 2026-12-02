@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Anand Ashram Ubud — Vercel UI/UX & Performance Audit</title>
+  <style>
+    :root{--forest:#17372f;--deep:#102922;--paper:#f7f5ef;--stone:#eeece3;--gold:#c7a65a;--ink:#21372f;--muted:#53645b;--line:#c9cec4;--red:#8b352d;--amber:#765515;--blue:#285c6c}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}header{background:var(--forest);color:var(--paper);padding:48px 24px}main{width:min(calc(100% - 40px),1180px);margin:32px auto 64px}header>div{width:min(100%,1180px);margin:auto}h1,h2,h3,p{ margin-top:0}h1{max-width:850px;margin-bottom:16px;font-family:Georgia,serif;font-size:clamp(2.4rem,5vw,4.8rem);font-weight:400;line-height:1.05;letter-spacing:-.04em}h2{font-family:Georgia,serif;font-size:2rem;font-weight:400;line-height:1.2}h3{font-size:1.05rem;line-height:1.35}header p{max-width:800px;color:#d9e0d8}.kicker{color:#e3cb8d;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;font-size:.8rem;color:#c6d0c7}.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:32px}.metric{padding:20px;background:var(--stone);border-top:3px solid var(--gold)}.metric strong{display:block;font-family:Georgia,serif;font-size:2rem;font-weight:400}.metric span{font-size:.78rem;color:var(--muted)}section{margin-top:36px}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:16px 0;border-block:1px solid var(--line)}nav a{color:var(--ink);font-size:.82rem;font-weight:650;text-underline-offset:4px}.note{padding:16px 18px;border-left:3px solid var(--gold);background:#eee8d8;font-size:.88rem}.finding{margin-top:14px;padding:20px;border:1px solid var(--line);border-radius:10px;background:#fffdf8}.finding h3{margin-bottom:8px}.finding p{margin-bottom:10px}.finding ul{margin:8px 0 0;padding-left:20px}.finding li+li{margin-top:5px}.tag{display:inline-block;margin-bottom:10px;padding:2px 8px;border-radius:3px;font-size:.67rem;font-weight:750;letter-spacing:.05em;text-transform:uppercase}.p1{background:#f4dcd6;color:var(--red)}.p2{background:#f3e8c9;color:var(--amber)}.p3{background:#dce8e9;color:var(--blue)}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.82em;overflow-wrap:anywhere}.ref{display:block;margin:8px 0;color:#4e6157;font-size:.78rem}pre{overflow:auto;padding:18px;border-radius:8px;background:var(--deep);color:#e9eee8;font-size:.78rem;line-height:1.6}table{width:100%;border-collapse:collapse;font-size:.8rem}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#e8e7dc}.table-wrap{overflow-x:auto}ul.compact{padding-left:20px}ul.compact li+li{margin-top:6px}.pass{border-left:4px solid #4c7559}.footer-note{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:.75rem;color:var(--muted)}a:focus-visible{outline:3px solid #1f5d76;outline-offset:4px}@media(max-width:800px){.summary{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){header{padding:36px 20px}main{width:calc(100% - 28px);margin-top:20px}.summary{gap:8px}.metric{padding:14px}.metric strong{font-size:1.5rem}.finding{padding:16px}h2{font-size:1.65rem}}@media print{body{background:#fff}header{color:#000;background:#fff;padding:20px 0}header p,.meta,.kicker{color:#333}main{width:100%;margin:0}nav{display:none}.finding{break-inside:avoid;background:#fff}.tag{border:1px solid currentColor}pre{color:#000;background:#eee}h2{margin-top:28px}}
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <p class="kicker">Independent Vercel-guideline review</p>
+    <h1>Anand Ashram Ubud<br>UI, UX & performance audit</h1>
+    <p>Complete read-only review of the local production site, source code, responsive navigation, accessibility, imagery, asset storage, and deployment path.</p>
+    <div class="meta"><span>Audit date: 1 December 2026</span><span>Target: http://localhost:3107</span><span>Framework: Next.js 16.4.6</span><span>Mode: audit only</span></div>
+  </div>
+</header>
+<main>
+  <div class="summary">
+    <div class="metric"><strong>26</strong><span>prioritized findings</span></div>
+    <div class="metric"><strong>2</strong><span>automated accessibility rule failures</span></div>
+    <div class="metric"><strong>794 KB</strong><span>measured full-page transfer</span></div>
+    <div class="metric"><strong>0</strong><span>horizontal overflows at 7 widths</span></div>
+  </div>
+  <p class="note"><strong>Scope protection:</strong> no site source or project configuration was changed for this audit. The requested <code>images.unoptimized: true</code> setting is documented as a future implementation step, not applied here. No play/pause or numbered slideshow controls are recommended.</p>
+  <nav aria-label="Audit sections">
+    <a href="#verdict">Verdict</a><a href="#priority">High priority</a><a href="#ui">UI & UX</a><a href="#performance">Images & performance</a><a href="#plan">Vercel optimization plan</a><a href="#evidence">Evidence</a><a href="#positive">Working well</a>
+  </nav>
+
+  <section id="verdict">
+    <h2>Verdict</h2>
+    <p>The site is visually coherent and deployable, with no build blocker. The main weaknesses are keyboard focus handling, contrast, small decorative body text, inconsistent responsive image sizing, and layouts that exceed the requested frame at shorter desktop heights.</p>
+    <ul class="compact">
+      <li><strong>Not an official Vercel certification:</strong> this is an independent review using the public Vercel Web Interface Guidelines, Chromium testing, axe-core, source inspection, and local asset measurements.</li>
+      <li><strong>Spacing rule:</strong> the site contains many intentional gaps above 5px. A literal 5px cap on all padding and layout gaps would severely harm readability and increase congestion. The findings identify the definite accidental gap separately from the strict-rule violations.</li>
+      <li><strong>Performance context:</strong> metrics are local production lab measurements, not field data from deployed visitors.</li>
+    </ul>
+  </section>
+
+  <section id="priority">
+    <h2>High priority — 6 findings</h2>
+
+    <article class="finding"><span class="tag p1">P1 · keyboard / screen reader</span><h3>01. Mobile navigation loses keyboard focus</h3>
+      <p>Closing the menu removes the focused link. Escape leaves focus on <code>document.body</code>; following a link scrolls visually but does not focus the destination.</p>
+      <span class="ref">components/site-header.tsx:55–78, 107–136</span>
+      <p><strong>Fix:</strong> restore focus to the toggle on Escape. For custom fragment navigation, focus the destination with temporary <code>tabIndex=-1</code>; verify Back/Forward and tab order. Native fragment navigation with a simple menu close is preferable.</p>
+    </article>
+
+    <article class="finding"><span class="tag p1">P1 · accessibility</span><h3>02. Text contrast fails WCAG thresholds</h3>
+      <p>axe-core found five muted-text nodes in Videos at approximately <strong>4.47:1</strong>, below 4.5:1. Two footer nodes measure approximately <strong>4.11:1</strong>.</p>
+      <span class="ref">app/globals.css:125–130, 978–994, 1381–1389</span>
+      <p><strong>Fix:</strong> darken muted text on the water background and lighten footer copy. Recalculate actual composited colors after any opacity change.</p>
+    </article>
+
+    <article class="finding"><span class="tag p1">P1 · accessible name</span><h3>03. Footer logo’s accessible name excludes visible text</h3>
+      <p>The footer link is named only “Back to top,” while visible content says “Anand Ashram.” This fails label-in-name and makes voice activation unreliable.</p>
+      <span class="ref">app/page.tsx:276–279</span>
+      <p><strong>Fix:</strong> use an accessible name containing “Anand Ashram,” such as “Anand Ashram — back to top.”</p>
+    </article>
+
+    <article class="finding"><span class="tag p1">P1 · media accessibility</span><h3>04. Handwritten reflection lacks an equivalent transcript</h3>
+      <p>The image contains a long handwritten statement, signature, role, and date. Its alt summarizes the object but does not provide the content; the two nearby testimonials are different text.</p>
+      <span class="ref">app/page.tsx:222–236</span>
+      <p><strong>Fix:</strong> provide an adjacent transcript or accessible expandable transcript. Keep the original image and a concise image description.</p>
+    </article>
+
+    <article class="finding"><span class="tag p1">P1 · responsive layout</span><h3>05. Articles + Experiences exceed the requested frame at shorter widths</h3>
+      <div class="table-wrap"><table><thead><tr><th>Viewport</th><th>Measured result</th><th>Issue</th></tr></thead><tbody>
+        <tr><td>1920×1080</td><td>Both sections end at 1080px</td><td>Pass</td></tr>
+        <tr><td>1440×900</td><td>Both sections end at 900px</td><td>Pass</td></tr>
+        <tr><td>1280×800</td><td>Combined content ends at 915px</td><td>115px beyond viewport</td></tr>
+        <tr><td>1100×800</td><td>Combined content ends at 1218px</td><td>418px beyond viewport; previous-section strip appears</td></tr>
+      </tbody></table></div>
+      <span class="ref">app/globals.css desktop Articles/Reflections rules around 1597–1660</span>
+      <p><strong>Fix:</strong> extend the compact two-panel treatment below 1200px and reduce card/quote vertical spacing without hiding content. Retest short screens.</p>
+    </article>
+
+    <article class="finding"><span class="tag p1">P1 · readability</span><h3>06. Small Cinzel text is difficult to scan</h3>
+      <p>At the 22px root size, mobile practice text is about 12.1px, pathway headings 12.8px, narrow schedule times 12.5px, and article excerpts 13.2px. Decorative small-cap letterforms amplify the problem.</p>
+      <span class="ref">app/globals.css:2002–2005, 2046–2049, 2258–2266, 2314–2316</span>
+      <p><strong>Fix:</strong> bring essential text toward 16px. If brand rules allow, keep Cinzel for headings and use the already-local original Raleway font for schedules, prices, excerpts, and room details.</p>
+    </article>
+  </section>
+
+  <section id="ui">
+    <h2>UI, UX & layout — 14 findings</h2>
+
+    <article class="finding"><span class="tag p2">P2 · focus visibility</span><h3>07. Global gold focus ring is too weak on light and coloured surfaces</h3>
+      <p>The gold outline is approximately 2.13:1 on paper and close to 1:1 on some pathway colours, below the 3:1 non-text target.</p><span class="ref">app/globals.css:105–108, 521–531</span>
+      <p><strong>Fix:</strong> use forest on light surfaces and gold on dark surfaces, or a two-colour focus ring. Check carousel clipping.</p>
+    </article>
+
+    <article class="finding"><span class="tag p2">P2 · alignment / spacing</span><h3>08. Article cards contain a double horizontal gap</h3>
+      <p>Image-to-text spacing combines grid gap and left padding: <strong>32px desktop</strong>, <strong>24px mobile</strong>, and <strong>18px at ≤430px</strong>. The opposite side receives only the grid gap.</p><span class="ref">app/globals.css:1140–1147, 1175–1179, 2174–2183, 2304–2312</span>
+      <p><strong>Fix:</strong> remove body padding or reduce grid gap so the divider and text share one intentional value.</p>
+    </article>
+
+    <article class="finding"><span class="tag p2">P2 · strict spacing rule</span><h3>09. Many current gaps exceed the requested 5px maximum</h3>
+      <div class="table-wrap"><table><thead><tr><th>Pattern</th><th>Current gap</th><th>Assessment</th></tr></thead><tbody>
+        <tr><td><code>.hero-main</code></td><td>36–92px</td><td>Intentional composition; strict-rule failure</td></tr>
+        <tr><td><code>.about-grid</code>, <code>.programs-grid</code></td><td>48–88px</td><td>Prevents congestion; do not remove blindly</td></tr>
+        <tr><td><code>.article</code></td><td>16px + 16px padding</td><td>Definite accidental excess</td></tr>
+        <tr><td><code>.article-grid</code></td><td>14px / 18px</td><td>Above rule; reduce if required</td></tr>
+        <tr><td><code>.book-shelf</code></td><td>24px</td><td>Needed to separate covers visually</td></tr>
+        <tr><td><code>.pathway</code>, <code>.contact-actions</code></td><td>20px / 22px</td><td>Above rule; review target areas</td></tr>
+        <tr><td><code>.footer-nav</code>, <code>.social-links</code></td><td>18px</td><td>Above rule; supports separation</td></tr>
+      </tbody></table></div>
+      <p><strong>Fix:</strong> apply the 5px cap to unintended adjacent-element gaps only after confirming scope. Applying it to all section padding, line height, and grid tracks would create a congested, less accessible site.</p>
+    </article>
+
+    <article class="finding"><span class="tag p2">P2 · alignment system</span><h3>10. Header, hero, and standard content use different horizontal systems</h3>
+      <p>Navigation uses a 64px gutter/1440px cap, sections use 80px/1340px, and the hero uses 88%/1540px. Their edges and optical center do not consistently align.</p><span class="ref">app/globals.css:110–113, 235–243, 1553–1556</span>
+      <p><strong>Fix:</strong> either document the editorial contrast or share container and gutter tokens.</p>
+    </article>
+
+    <article class="finding"><span class="tag p2">P2 · touch UX</span><h3>11. Several text links have undersized touch areas</h3>
+      <p>Text links are around 35px high; footer links around 23px; the single-line WhatsApp link around 30px. Preferred targets are 44–48px where spacing permits.</p><span class="ref">app/globals.css:173–183, 1298–1304, 1351–1357</span>
+      <p><strong>Fix:</strong> increase vertical padding or min-height without changing the inline visual style.</p>
+    </article>
+
+    <article class="finding"><span class="tag p2">P2 · content consistency</span><h3>12. Mobile hides pathway descriptions and the hero caption</h3>
+      <p>The compact hero fits, but mobile visitors receive less explanatory content than desktop visitors.</p><span class="ref">app/globals.css mobile <code>.pathway p</code> and <code>.hero-caption</code> rules</span>
+      <p><strong>Fix:</strong> confirm this content is redundant. Otherwise provide it in the destination sections rather than restoring clutter to the hero.</p>
+    </article>
+
+    <article class="finding"><span class="tag p2">P2 · mobile congestion</span><h3>13. Facility layout is unfinished and unnecessarily long on phones</h3>
+      <p><code>facility-wide</code> is assigned to two facilities but has no matching CSS selector. At ≤430px all four facilities become full-width, contributing to an About section measuring 1884px at 390px.</p><span class="ref">app/page.tsx:8–13; app/globals.css:561–565, 2229–2232</span>
+      <p><strong>Fix:</strong> remove the dead classes or implement the intended grid. Consider a two-column thumbnail grid where readable.</p>
+    </article>
+
+    <article class="finding"><span class="tag p2">P2 · image composition</span><h3>14. Responsive crops remove meaningful image content</h3>
+      <ul class="compact"><li>The 1280×450 stay collage is placed in a 2.15-ratio frame, removing roughly 24% of its width.</li><li>The 1280×485 kirtan image moves through several ratios, cropping roughly 13–33% horizontally.</li><li>The hero’s narrow arch changes the landscape photograph substantially between breakpoints.</li></ul>
+      <span class="ref">app/page.tsx:68–70, 109–111; components/hero.tsx:64–72</span>
+      <p><strong>Fix:</strong> match container ratios or create intentional local crops. Do not add letterbox gaps.</p>
+    </article>
+
+    <article class="finding"><span class="tag p2">P2 · responsive images</span><h3>15. Several <code>sizes</code> declarations disagree with CSS</h3>
+      <ul class="compact"><li>Rooms claim 100vw on mobile and 33vw desktop despite rendering at 100–124px.</li><li>Facilities claim 100vw through 800px while remaining two columns for part of that range.</li><li>Hero claims 100vw through 800px although one-column layout begins at 700px.</li><li>Books claim 48vw while CSS uses 58% and 72% on small screens.</li></ul>
+      <span class="ref">app/page.tsx:51, 132, 225; components/hero.tsx:71; components/book-shelf.tsx:58</span>
+      <p><strong>Fix:</strong> derive <code>sizes</code> from actual track widths and the same breakpoints. This is essential before disabling the optimizer.</p>
+    </article>
+
+    <article class="finding"><span class="tag p2">P2 · image suitability / quality</span><h3>16. Some imagery is weak, generic, or processed against itself</h3>
+      <ul class="compact"><li>The 480×360 garden is displayed around 576×432 on desktop, softening detail.</li><li>The 300×390 founder portrait and several book covers have limited high-DPR budgets.</li><li>Article thumbnails are generic visual metaphors rather than useful article-specific media.</li><li>The featured-video thumbnail contains large baked-in yellow typography that clashes with the calm visual system.</li><li>The hero source is already darkened and then brightened with CSS to compensate, reducing tonal control.</li></ul>
+      <p><strong>Fix:</strong> prefer existing clean originals. Use intentional thumbnails, a calmer official video cover, and a clean hero source. Do not upscale low-resolution files merely to increase dimensions.</p>
+    </article>
+
+    <article class="finding"><span class="tag p2">P2 · font performance</span><h3>17. All four Cinzel TTF weights are preloaded</h3>
+      <p>Four local TTF sources total approximately 180 KB and account for about 98 KB of measured transfer, including bold although the design primarily uses 400–600.</p><span class="ref">app/layout.tsx:5–14</span>
+      <p><strong>Fix:</strong> convert used weights to WOFF2 locally, declare only required variants, preload only critical weights, and retain <code>display: swap</code>.</p>
+    </article>
+
+    <article class="finding"><span class="tag p2">P2 · JavaScript / perceived loading</span><h3>18. Framer Motion is used for relatively simple entrance effects</h3>
+      <p>Initial scripts transfer about 183 KB; the largest measured script is about 70 KB. The hero is server-rendered in hidden/transformed states and then animated after hydration.</p><span class="ref">components/hero.tsx:1–4, 28–77; components/site-header.tsx:4–5</span>
+      <p><strong>Fix:</strong> use CSS entrances and <code>matchMedia</code>, or remove nonessential motion. Ensure the hero image never waits for hydration to become visible.</p>
+    </article>
+
+    <article class="finding"><span class="tag p2">P2 · content clarity</span><h3>19. Currency and time-zone presentation are inconsistent</h3>
+      <p>Rooms use “IDR 500k/600k”; visitor prices use “Rp 100k/200k.” International visitors are not told that schedule times are local WITA.</p><span class="ref">app/page.tsx:15–19, 88–91; lib/site-data.ts:40–46</span>
+      <p><strong>Fix:</strong> use one readable convention such as IDR 500,000 and label schedule times WITA / UTC+8. Use <code>Intl.NumberFormat</code> if values become dynamic.</p>
+    </article>
+
+    <article class="finding"><span class="tag p2">P2 · navigation correctness</span><h3>20. Footer “YouTube” opens one playlist, not a channel</h3>
+      <p>The label promises a channel but the URL is the Satsang playlist.</p><span class="ref">app/page.tsx:285–289</span>
+      <p><strong>Fix:</strong> link the actual channel or rename the label “Satsang playlist.”</p>
+    </article>
+  </section>
+
+  <section id="performance">
+    <h2>Performance, storage & maintainability — 6 findings</h2>
+
+    <article class="finding"><span class="tag p3">P3 · static content</span><h3>21. Footer year can remain at the build year</h3><p>Static prerendering is hydration-safe, but <code>new Date().getFullYear()</code> will not change until a rebuild.</p><span class="ref">app/page.tsx:291–293</span><p><strong>Fix:</strong> rebuild annually or use an intentional update strategy.</p></article>
+
+    <article class="finding"><span class="tag p3">P3 · deployment storage</span><h3>22. Unreferenced public assets and dead exports remain</h3>
+      <p>There are 32 image files; 23 are referenced and 9 are not. Unused images total approximately <strong>295 KB</strong>. Two unused original fonts add approximately <strong>42 KB</strong>. No byte-identical duplicates were found.</p>
+      <p>Unused images: <code>ashram-sign.jpg</code>, <code>chanting-wide.jpg</code>, <code>logo-mark.png</code>, <code>logo-white.png</code>, <code>meditation-icon.png</code>, <code>room.jpg</code>, <code>satsang.jpg</code>, <code>spiritual-store.jpg</code>, <code>talks.jpg</code>.</p>
+      <p>Other cleanup: unused <code>Mail</code> icon and <code>.hero-caption img</code> CSS. The 606 KB hut source is the largest image and should not be served unchanged into a thumbnail.</p>
+      <p><strong>Fix:</strong> archive originals outside the deployable public directory before removing unreferenced public copies. Do not create duplicate source trees.</p>
+    </article>
+
+    <article class="finding"><span class="tag p3">P3 · sharing metadata</span><h3>23. Social metadata is incomplete</h3><p>Basic title, description, and Open Graph image exist, but canonical URL, Twitter card fields, OG image dimensions, and image alt are absent.</p><span class="ref">app/layout.tsx:16–27</span><p><strong>Fix:</strong> add these fields and a purpose-built local 1200×630 social derivative.</p></article>
+
+    <article class="finding"><span class="tag p3">P3 · device safety</span><h3>24. Full-width mobile layouts omit safe-area insets</h3><p>No <code>env(safe-area-inset-*)</code> handling exists. Portrait testing passed, but notched landscape devices remain unverified.</p><span class="ref">app/globals.css:110–113, 1945–1952</span><p><strong>Fix:</strong> test notched landscape devices before adding targeted safe-area padding.</p></article>
+
+    <article class="finding"><span class="tag p3">P3 · layout resilience</span><h3>25. Fixed-height patterns remain brittle under zoom or localization</h3><p>The hero has a 640px desktop minimum and the desktop footer is fixed at 132px. Longer translations, increased text, or short landscape viewports can defeat the intended frame.</p><span class="ref">app/globals.css desktop hero and footer rules</span><p><strong>Fix:</strong> prefer min-height and natural content growth. Never clip overflow to force a section into the viewport.</p></article>
+
+    <article class="finding"><span class="tag p3">P3 · alternative text</span><h3>26. Some alt text repeats adjacent link text</h3><p>Facility alts repeat their headings; book-cover alts repeat titles within the same link. Empty article-image alts are appropriate because those images are decorative.</p><span class="ref">app/page.tsx:49–56; components/book-shelf.tsx:56–61</span><p><strong>Fix:</strong> describe meaningful scenes or use <code>alt=""</code> for redundant decorative images. Decorative SVG icons already use <code>aria-hidden</code>.</p></article>
+  </section>
+
+  <section id="plan">
+    <h2>Vercel image & storage optimization plan</h2>
+    <p class="note"><strong>Current configuration:</strong> AVIF/WebP optimization with qualities 75/85 works locally, but deployed on Vercel it consumes Image Optimization quota. Merely adding <code>unoptimized: true</code> without local renditions would deliver oversized originals and make performance worse.</p>
+
+    <h3>1. Preserve originals without duplicating deployment storage</h3>
+    <ul class="compact"><li>Keep an external archive of originals; do not maintain duplicate “original” and “public” copies in the deployed bundle.</li><li>Use existing local assets first. Download another source only when it provides a genuine quality improvement.</li><li>Exclude <code>node_modules</code> and <code>.next</code> as already configured. The local <code>.next</code> directory is about 120 MB and is not source content to push.</li></ul>
+
+    <h3>2. Generate practical local derivatives</h3>
+    <div class="table-wrap"><table><thead><tr><th>Asset class</th><th>Suggested local widths</th><th>Guidance</th></tr></thead><tbody>
+      <tr><td>Hero</td><td>768, 1280, 1600</td><td>AVIF/WebP; preserve aspect ratio; high-priority fallback</td></tr>
+      <tr><td>Stay collage / kirtan / video</td><td>640, 960, 1280</td><td>Intentional crop where required</td></tr>
+      <tr><td>Room thumbnails</td><td>160, 320</td><td>Avoid serving the 2074px hut original</td></tr>
+      <tr><td>Book covers</td><td>240, 480</td><td>Do not exceed useful source detail</td></tr>
+      <tr><td>Facilities / contact</td><td>Native source width</td><td>Do not upscale; seek a cleaner original only if available</td></tr>
+      <tr><td>Emblem / founder</td><td>Native useful width</td><td>Keep crisp; avoid unnecessary variants</td></tr>
+    </tbody></table></div>
+    <p>Use modern formats, sensible dimensions, quality testing, and descriptive filenames. Below-fold images remain lazy-loaded; above-fold hero media uses explicit dimensions and high fetch priority.</p>
+
+    <h3>3. Future configuration change — merge, do not replace</h3>
+    <p>During implementation, add the flag inside the existing object:</p>
+    <pre><code>const nextConfig: NextConfig = {
+  images: {
+    formats: ["image/avif", "image/webp"],
+    qualities: [75, 85],
+    unoptimized: true,
+  },
+};</code></pre>
+    <p>With <code>unoptimized: true</code>, Next/Image retains responsive CSS but does not produce optimized responsive renditions. <code>sizes</code> alone does not solve delivery.</p>
+
+    <h3>4. Use local <code>&lt;picture&gt;</code>/<code>srcset</code> where bandwidth matters</h3>
+    <pre><code>&lt;picture&gt;
+  &lt;source type="image/avif"
+    srcSet="/images/hero-768.avif 768w,
+            /images/hero-1280.avif 1280w,
+            /images/hero-1600.avif 1600w"
+    sizes="(max-width: 700px) 100vw, 50vw"&gt;
+  &lt;source type="image/webp"
+    srcSet="/images/hero-768.webp 768w,
+            /images/hero-1280.webp 1280w,
+            /images/hero-1600.webp 1600w"
+    sizes="(max-width: 700px) 100vw, 50vw"&gt;
+  &lt;img src="/images/hero-1280.webp"
+    width="1280" height="600"
+    alt="The wooden Anand Ashram temple surrounded by tropical gardens"
+    fetchPriority="high" decoding="async"&gt;
+&lt;/picture&gt;</code></pre>
+    <p>Use <code>loading="lazy"</code> on below-fold equivalents. Preserve the current aspect-ratio wrappers and <code>object-fit</code> behavior. Avoid adding playback controls or numeric slideshow indicators.</p>
+
+    <h3>5. Reduce non-image weight and deployment drift</h3>
+    <ul class="compact"><li>Convert retained Cinzel weights to WOFF2 and stop preloading unused variants.</li><li>Replace simple Framer Motion entrances with CSS if visual equivalence is confirmed.</li><li>Pin a supported Node major in Vercel settings or package metadata; Next 16.4.6 requires Node ≥20.9.</li><li>Use <code>npm ci</code> with the existing lockfile for reproducible builds.</li><li>After deployment, verify actual Vercel quota usage, responsive sharpness, CLS, network bytes, and cache headers.</li></ul>
+  </section>
+
+  <section id="evidence">
+    <h2>Measured evidence</h2>
+    <div class="table-wrap"><table><thead><tr><th>Measurement</th><th>Local production result</th><th>Interpretation</th></tr></thead><tbody>
+      <tr><td>Initial transfer</td><td>405 KB / 21 resource requests</td><td>Reasonable local baseline</td></tr>
+      <tr><td>After lazy-loaded content</td><td>794 KB / 40 resource requests</td><td>Images account for 462 KB / 23 requests</td></tr>
+      <tr><td>Script transfer</td><td>183 KB</td><td>Review motion cost before adding libraries</td></tr>
+      <tr><td>First Contentful Paint</td><td>1240 ms</td><td>Lab result; not deployed field data</td></tr>
+      <tr><td>Largest Contentful Paint</td><td>1824 ms</td><td>Within the 2.5 s good threshold in this run</td></tr>
+      <tr><td>Cumulative Layout Shift</td><td>0</td><td>No measured layout shift in this run</td></tr>
+      <tr><td>Tested viewports</td><td>320, 390, 768, 1100, 1280, 1440, 1920px</td><td>No horizontal document overflow</td></tr>
+      <tr><td>Book carousel</td><td>Keyboard buttons and native touch scrolling</td><td>Mobile next control changed scrollLeft from 4 to 274</td></tr>
+      <tr><td>Playback / numbering</td><td>None</td><td>Do not add play/pause or numbered controls</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="positive">
+    <h2>Confirmed good practices</h2>
+    <article class="finding pass"><ul class="compact">
+      <li>Production build, ESLint, and TypeScript pass.</li>
+      <li>Skip link, one H1, labelled sections, semantic navigation/table/address, and native links/buttons are present.</li>
+      <li>Hero and emblem receive priority loading; below-fold Next images default to lazy loading.</li>
+      <li>Reduced-motion handling is present in CSS and JavaScript scrolling.</li>
+      <li>No disabled zoom, <code>transition: all</code>, click-only divs, missing image dimensions, or large-list virtualization problem was found.</li>
+      <li>External new-tab links consistently use <code>rel="noreferrer"</code>.</li>
+      <li>All site imagery is local; no remote-pattern configuration or external asset preconnect is needed.</li>
+      <li>The custom 404 page exists. No cookies, analytics, sensitive-data handling, or browser-storage defect was found.</li>
+      <li>The book shelf has no autoplay and needs no additional playback controls.</li>
+    </ul></article>
+  </section>
+
+  <p class="footer-note">Audit artifact: self-contained HTML; no external requests, images, fonts, JavaScript, cookies, or tracking. Site source and configuration were intentionally left unchanged.</p>
+</main>
+</body>
+</html>
