@@ -6,3 +6,4 @@ out/
 .asset-originals/
 .vercel/
 next-env.d.ts
+.env*
